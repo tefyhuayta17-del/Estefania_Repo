@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Financiero - Estefania</title>
+  <title>Dashboard Financiero Kaggle - Estefania</title>
+  <script src="https://jsdelivr.net"></script>
   <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; }
@@ -22,7 +23,7 @@
 </head>
 <body>
   <header>
-    <h1>📊 Control Presupuestal y Operaciones (S/)</h1>
+    <h1>📊 Dashboard Financiero - Dataset Kaggle (S/)</h1>
     <div>
       <label for="areaFilter" style="color:#94a3b8; margin-right:8px;">Filtrar por Área:</label>
       <select id="areaFilter">
@@ -32,9 +33,9 @@
   </header>
 
   <div class="kpis">
-    <div class="card"><span>Presupuesto Total</span><h2 id="kpiPresupuesto">S/ 0</h2></div>
-    <div class="card"><span>Importe Real Total</span><h2 id="kpiReal">S/ 0</h2></div>
-    <div class="card"><span>Desviación Neta</span><h2 id="kpiDesviacion">S/ 0</h2></div>
+    <div class="card"><span>Presupuesto Total</span><h2 id="kpiPresupuesto">S/ 0.00</h2></div>
+    <div class="card"><span>Importe Real Total</span><h2 id="kpiReal">S/ 0.00</h2></div>
+    <div class="card"><span>Desviación Neta</span><h2 id="kpiDesviacion">S/ 0.00</h2></div>
     <div class="card"><span>Operaciones Registradas</span><h2 id="kpiTotal">0</h2></div>
   </div>
 
@@ -54,57 +55,95 @@
   </div>
 
   <script>
-    const csvData = `ID_Operacion,Fecha,Mes,Area,Tipo_Operacion,Concepto,Proveedor_Cliente,Centro_Costo,Presupuesto_Soles,Importe_Real_Soles,Desviacion_Soles,Estado,Medio_Pago
-OP-0056,2026-01-03,January,Finanzas,Egreso,Intereses financieros,Banco Ejemplo,CC-212,10744.12,12508.05,1763.93,Pagado,Depósito
-OP-0001,2026-01-13,January,Finanzas,Egreso,Comisiones bancarias,Servicios Integrales Perú,CC-446,8976.14,8239.71,-736.43,Pagado,Transferencia
-OP-0043,2026-01-13,January,Administración,Egreso,Servicios básicos,Oficinas Modernas S.A.C.,CC-236,2398.52,2853.75,455.23,En proceso,Depósito
-OP-0002,2026-01-17,January,Marketing,Egreso,Campaña comercial,Oficinas Modernas S.A.C.,CC-466,648.63,588.6,-60.03,Pagado,Efectivo
-OP-0068,2026-01-21,January,Finanzas,Egreso,Comisiones bancarias,Comercial Andina S.A.C.,CC-418,9124.53,10948.02,1823.49,Pagado,Depósito
-OP-0041,2026-01-22,January,Operaciones,Egreso,Transporte,Proveedor General S.A.C.,CC-207,3906.62,4608.22,701.6,Pagado,Depósito
-OP-0013,2026-02-02,February,Finanzas,Egreso,Impuestos,Marketing Creativo Perú,CC-383,4801.78,5081.99,280.21,En proceso,Transferencia
-OP-0073,2026-02-05,February,Finanzas,Egreso,Impuestos,Cliente Corporativo,CC-154,6219.74,5949.13,-270.61,En proceso,Efectivo
-OP-0022,2026-02-06,February,Ventas,Ingreso,Servicio corporativo,Oficinas Modernas S.A.C.,CC-376,14068.51,13103.28,-965.23,Cobrado,Depósito
-OP-0060,2026-02-09,February,Recursos Humanos,Egreso,Capacitación,Proveedor General S.A.C.,CC-376,8648.47,7902.95,-745.52,Pendiente,Transferencia
-OP-0018,2026-02-13,February,Marketing,Egreso,Publicidad digital,Logística Express S.A.C.,CC-437,8863.32,10160.99,1297.67,Pagado,Efectivo
-OP-0079,2026-02-17,February,Operaciones,Egreso,Transporte,Marketing Creativo Perú,CC-439,3742.56,3674.3,-68.26,Pagado,Tarjeta empresarial
-OP-0007,2026-02-21,February,Ventas,Ingreso,Venta de productos,Logística Express S.A.C.,CC-289,11052.84,11067.92,15.08,Cobrado,Tarjeta empresarial
-OP-0025,2026-02-25,February,Finanzas,Egreso,Impuestos,Logística Express S.A.C.,CC-316,3209.28,2875.78,-333.5,En proceso,Depósito
-OP-0017,2026-02-27,February,Operaciones,Egreso,Transporte,Oficinas Modernas S.A.C.,CC-129,11170.45,13086.06,1915.61,Pendiente,Depósito
-OP-0040,2026-02-27,February,Marketing,Egreso,Publicidad digital,Comercial Andina S.A.C.,CC-289,1180.35,1384.84,204.49,Pagado,Depósito
-OP-0014,2026-02-28,February,Finanzas,Egreso,Intereses financieros,Proveedor General S.A.C.,CC-157,8276.01,8563.92,287.91,Pendiente,Tarjeta empresarial
-OP-0070,2026-02-28,February,Recursos Humanos,Egreso,Planilla,Servicios Integrales Perú,CC-396,9400.17,8323.91,-1076.26,Pendiente,Transferencia
-OP-0072,2026-03-03,March,Finanzas,Egreso,Intereses financieros,Proveedor General S.A.C.,CC-372,9615.86,10061.78,445.92,Pagado,Efectivo
-OP-0039,2026-03-08,March,Ventas,Ingreso,Servicio corporativo,Cliente Corporativo,CC-382,16835.05,15568.75,-1266.3,Por cobrar,Efectivo
-OP-0012,2026-03-12,March,Recursos Humanos,Egreso,Planilla,Servicios Integrales Perú,CC-178,6261.46,5362.09,-899.37,Pagado,Depósito
-OP-0037,2026-03-21,March,Finanzas,Egreso,Intereses financieros,Oficinas Modernas S.A.C.,CC-451,3486.47,3702.39,215.92,Pendiente,Tarjeta empresarial
-OP-0027,2026-03-27,March,Ventas,Ingreso,Venta de productos,Comercial Andina S.A.C.,CC-184,11644.32,11790.38,146.06,Cobrado,Efectivo
-OP-0051,2026-03-31,March,Finanzas,Egreso,Intereses financieros,Marketing Creativo Perú,CC-246,7501.52,7054.28,-447.24,Pagado,Depósito
-OP-0066,2026-04-04,April,Administración,Egreso,Servicios básicos,Cliente Corporativo,CC-267,888.33,863.14,-25.19,Pagado,Tarjeta empresarial
-OP-0048,2026-04-08,April,Operaciones,Egreso,Compra de insumos,Oficinas Modernas S.A.C.,CC-286,3280.25,3619.8,339.55,Pagado,Efectivo
-OP-0045,2026-04-25,April,Recursos Humanos,Egreso,Planilla,Marketing Creativo Perú,CC-135,576.87,517.6,-59.27,Pendiente,Tarjeta empresarial
-OP-0054,2026-04-26,April,Finanzas,Egreso,Impuestos,Oficinas Modernas S.A.C.,CC-343,9736.79,8558.07,-1178.72,Pagado,Transferencia
-OP-0061,2026-04-29,April,Administración,Egreso,Alquiler de oficina,Servicios Integrales Perú,CC-312,4781.51,4213.09,-568.42,Pagado,Efectivo
-OP-0031,2026-05-01,May,Marketing,Egreso,Publicidad digital,Comercial Andina S.A.C.,CC-417,5024.17,6012.12,987.95,Pagado,Transferencia
-OP-0026,2026-05-08,May,Recursos Humanos,Egreso,Capacitación,Comercial Andina S.A.C.,CC-433,10531.49,8953.39,-1578.1,Pagado,Transferencia
-OP-0038,2026-05-09,May,Marketing,Egreso,Campaña comercial,Banco Ejemplo,CC-241,10892.44,12618.25,1725.81,Pagado,Transferencia
-OP-0019,2026-05-16,May,Marketing,Egreso,Publicidad digital,Oficinas Modernas S.A.C.,CC-465,6473.78,6879.28,405.5,Pagado,Tarjeta empresarial
-OP-0047,2026-05-16,May,Administración,Egreso,Útiles de oficina,Proveedor General S.A.C.,CC-323,747.61,791.44,43.83,Pendiente,Transferencia
-OP-0028,2026-05-16,May,Ventas,Ingreso,Servicio corporativo,Banco Ejemplo,CC-456,23346.66,26476.32,3129.66,Cobrado,Efectivo
-OP-0008,2026-05-17,May,Administración,Egreso,Útiles de oficina,Logística Express S.A.C.,CC-373,8511.3,9306.42,795.12,Pagado,Depósito
-OP-0075,2026-05-18,May,Finanzas,Egreso,Intereses financieros,Marketing Creativo Perú,CC-330,4070.96,3737.95,-333.01,Pagado,Depósito
-OP-0064,2026-05-20,May,Operaciones,Egreso,Transporte,Banco Ejemplo,CC-470,5399.28,4490.09,-909.19,Pendiente,Depósito
-OP-0003,2026-05-23,May,Administración,Egreso,Servicios básicos,Banco Ejemplo,CC-274,9770.34,8037.08,-1733.26,Pagado,Tarjeta empresarial
-OP-0053,2026-05-26,May,Finanzas,Egreso,Comisiones bancarias,Servicios Integrales Perú,CC-484,6330.79,6794.05,463.26,Pendiente,Depósito
-OP-0029,2026-06-01,June,Administración,Egreso,Alquiler de oficina,Proveedor General S.A.C.,CC-129,2847.1,2401.23,-445.87,Pagado,Transferencia
-OP-0036,2026-06-03,June,Finanzas,Egreso,Intereses financieros,Marketing Creativo Perú,CC-159,11201.55,9649.4,-1552.15,Pagado,Transferencia
-OP-0010,2026-06-11,June,Administración,Egreso,Alquiler de oficina,Oficinas Modernas S.A.C.,CC-435,4993.63,4226.99,-766.64,Pendiente,Efectivo
-OP-0052,2026-06-14,June,Operaciones,Egreso,Compra de insumos,Cliente Corporativo,CC-476,5740.36,5722.36,-18.0,Pagado,Depósito
-OP-0050,2026-06-17,June,Finanzas,Egreso,Impuestos,Oficinas Modernas S.A.C.,CC-315,5008.08,4698.89,-309.19,Pagado,Efectivo
-OP-0049,2026-06-19,June,Ventas,Ingreso,Venta online,Marketing Creativo Perú,CC-359,16521.0,17931.15,1410.15,Cobrado,Tarjeta empresarial
-OP-0004,2026-06-22,June,Administración,Egreso,Alquiler de oficina,Proveedor General S.A.C.,CC-409,1495.86,1453.93,-41.93,Pendiente,Tarjeta empresarial
-OP-0077,2026-06-24,June,Recursos Humanos,Egreso,Capacitación,Comercial Andina S.A.C.,CC-364,3572.0,3780.83,208.83,Pendiente,Depósito
-OP-0042,2026-07-01,July,Finanzas,Egreso,Comisiones bancarias,Logística Express S.A.C.,CC-221,9427.36,11064.46,1637.1,En proceso,Depósito
-OP-0024,2026-07-01,July,Finanzas,Egreso,Impuestos,Servicios Integrales Perú,CC-131,5255.87,5291.66,35.79,Pagado,Efectivo
-OP-0006,2026-07-05,July,Finanzas,Egreso,Intereses financieros,Oficinas Modernas S.A.C.,CC-495,7055.02,7773.42,718.4,Pagado,Tarjeta empresarial
-OP-0035,2026-07-09,July,Ventas,Ingreso,Venta de productos,Marketing Creativo Perú,CC-413,8912.22,8870.1,-42.12,Por cobrar,Transferencia
-OP-0020,2026-07-11,July,Operaciones,Egreso,Compra de insumos,Oficinas Modernas S.A.C.,CC-215,5425.77,5572.43,146.66,Pagado,Transferencia
+    let allRows = [];
+    let chartArea, chartMes, chartEstado;
+    const fmt = n => 'S/ ' + n.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    Papa.parse('dataset_finanzas_empresa_random.csv', {
+      download: true,
+      header: true,
+      skipEmptyLines: true,
+      complete: function(results) {
+        allRows = results.data.map(r => ({
+          mes: (r.Mes || '').trim(),
+          area: (r.Area || '').trim(),
+          presupuesto: parseFloat(r.Presupuesto_Soles) || 0,
+          real: parseFloat(r.Importe_Real_Soles) || 0,
+          desviacion: parseFloat(r.Desviacion_Soles) || 0,
+          estado: (r.Estado || '').trim()
+        })).filter(r => r.area);
+
+        const filterEl = document.getElementById('areaFilter');
+        [...new Set(allRows.map(r => r.area))].sort().forEach(area => {
+          const opt = document.createElement('option');
+          opt.value = area;
+          opt.textContent = area;
+          filterEl.appendChild(opt);
+        });
+
+        filterEl.addEventListener('change', e => render(e.target.value));
+        render('Todas');
+      }
+    });
+
+    function render(selectedArea) {
+      const data = selectedArea === 'Todas' ? allRows : allRows.filter(r => r.area === selectedArea);
+
+      const totPres = data.reduce((s, r) => s + r.presupuesto, 0);
+      const totReal = data.reduce((s, r) => s + r.real, 0);
+      const totDesv = data.reduce((s, r) => s + r.desviacion, 0);
+
+      document.getElementById('kpiPresupuesto').textContent = fmt(totPres);
+      document.getElementById('kpiReal').textContent = fmt(totReal);
+      const desvEl = document.getElementById('kpiDesviacion');
+      desvEl.textContent = fmt(totDesv);
+      desvEl.style.color = totDesv > 0 ? '#f87171' : '#34d399';
+      document.getElementById('kpiTotal').textContent = data.length;
+
+      const areas = [...new Set(data.map(r => r.area))];
+      const presPorArea = areas.map(a => data.filter(r => r.area === a).reduce((s, r) => s + r.presupuesto, 0));
+      const realPorArea = areas.map(a => data.filter(r => r.area === a).reduce((s, r) => s + r.real, 0));
+
+      if (chartArea) chartArea.destroy();
+      chartArea = new Chart(document.getElementById('barArea'), {
+        type: 'bar',
+        data: {
+          labels: areas,
+          datasets: [
+            { label: 'Presupuesto', data: presPorArea, backgroundColor: '#64748b' },
+            { label: 'Importe Real', data: realPorArea, backgroundColor: '#38bdf8' }
+          ]
+        },
+        options: { plugins: { legend: { labels: { color: '#e2e8f0' } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' } } } }
+      });
+
+      const ordenMeses = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const meses = ordenMeses.filter(m => data.some(r => r.mes === m));
+      const realPorMes = meses.map(m => data.filter(r => r.mes === m).reduce((s, r) => s + r.real, 0));
+
+      if (chartMes) chartMes.destroy();
+      chartMes = new Chart(document.getElementById('lineMes'), {
+        type: 'line',
+        data: {
+          labels: meses,
+          datasets: [{ label: 'Importe Real (S/)', data: realPorMes, borderColor: '#34d399', backgroundColor: 'rgba(52, 211, 153, 0.15)', fill: true, tension: 0.3 }]
+        },
+        options: { plugins: { legend: { labels: { color: '#e2e8f0' } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' } } } }
+      });
+
+      const estados = [...new Set(data.map(r => r.estado))];
+      const conteoEstado = estados.map(e => data.filter(r => r.estado === e).length);
+
+      if (chartEstado) chartEstado.destroy();
+      chartEstado = new Chart(document.getElementById('doughnutEstado'), {
+        type: 'doughnut',
+        data: {
+          labels: estados,
+          datasets: [{ data: conteoEstado, backgroundColor: ['#38bdf8', '#34d399', '#fbbf24', '#f87171', '#a78bfa'], borderWidth: 0 }]
+        },
+        options: { plugins: { legend: { labels: { color: '#e2e8f0' } } } }
+      });
+    }
+  </script>
+</body>
+</html>
